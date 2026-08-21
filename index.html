@@ -5,82 +5,133 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Meetha Prabhu — AI & ML Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0d1117; --panel:#151b23; --border:#262f3a;
-    --accent:#e8a33d; --text:#eef1f5; --text-soft:#8b96a5;
+    --bg:#0a0e14; --panel:#12181f; --panel-hi:#161d26; --border:#232b36;
+    --accent:#e8a33d; --accent-glow:rgba(232,163,61,0.15);
+    --accent2:#5b9bd5; --text:#f0f3f7; --text-soft:#8b96a5; --text-dim:#5a6472;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{ scroll-behavior:smooth; }
-  body{ background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.6; }
+  body{ background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.65; overflow-x:hidden; }
   h1,h2,h3{ font-family:'Sora',sans-serif; }
   a{ color:inherit; }
-  section{ padding:80px 24px; max-width:960px; margin:0 auto; }
+  section{ padding:100px 24px; max-width:1000px; margin:0 auto; position:relative; }
+  .mono{ font-family:'JetBrains Mono',monospace; }
 
-  nav{ position:sticky; top:0; background:rgba(13,17,23,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); z-index:100; }
-  .nav-inner{ max-width:960px; margin:0 auto; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; }
-  .nav-logo{ font-family:'Sora',sans-serif; font-weight:700; font-size:17px; }
-  .nav-links{ display:flex; gap:24px; list-style:none; font-size:14px; }
-  .nav-links a{ text-decoration:none; color:var(--text-soft); }
-  .nav-links a:hover{ color:var(--accent); }
+  ::selection{ background:var(--accent); color:#1a1305; }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+
+  /* Nav */
+  nav{ position:sticky; top:0; background:rgba(10,14,20,0.85); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); z-index:100; }
+  .nav-inner{ max-width:1000px; margin:0 auto; padding:18px 24px; display:flex; justify-content:space-between; align-items:center; }
+  .nav-logo{ font-family:'Sora',sans-serif; font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px; }
+  .nav-logo .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); }
+  .nav-links{ display:flex; gap:30px; list-style:none; font-size:13.5px; }
+  .nav-links a{ text-decoration:none; color:var(--text-soft); transition:color 0.2s; position:relative; }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links a::after{ content:''; position:absolute; bottom:-4px; left:0; width:0; height:1.5px; background:var(--accent); transition:width 0.25s ease; }
+  .nav-links a:hover::after{ width:100%; }
   .nav-toggle{ display:none; background:none; border:none; color:var(--text); font-size:22px; cursor:pointer; }
-  @media (max-width:760px){
-    .nav-links{ display:none; position:absolute; top:100%; left:0; right:0; background:var(--panel); flex-direction:column; padding:20px 24px; gap:16px; border-bottom:1px solid var(--border); }
+  @media (max-width:780px){
+    .nav-links{ display:none; position:absolute; top:100%; left:0; right:0; background:var(--panel); flex-direction:column; padding:20px 24px; gap:18px; border-bottom:1px solid var(--border); }
     .nav-links.open{ display:flex; }
     .nav-toggle{ display:block; }
   }
 
-  .hero{ text-align:center; padding:100px 24px 70px; }
-  .hero h1{ font-size:clamp(2rem,5vw,3rem); font-weight:700; }
-  .hero .tagline{ color:var(--accent); font-size:18px; margin-top:10px; font-weight:600; }
-  .hero p{ color:var(--text-soft); max-width:560px; margin:20px auto 0; font-size:15.5px; }
-  .hero-links{ margin-top:28px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-  .btn{ padding:11px 22px; border-radius:6px; font-size:14px; font-weight:600; text-decoration:none; }
-  .btn-primary{ background:var(--accent); color:#1a1305; }
+  /* Hero */
+  .hero{ text-align:center; padding:130px 24px 90px; position:relative; overflow:hidden; }
+  .hero::before{
+    content:''; position:absolute; top:-200px; left:50%; transform:translateX(-50%);
+    width:800px; height:500px; border-radius:50%;
+    background:radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-eyebrow{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:18px; position:relative; }
+  .hero h1{ font-size:clamp(2.4rem,6vw,3.6rem); font-weight:800; letter-spacing:-0.02em; position:relative; }
+  .hero .tagline{ font-family:'Sora',sans-serif; font-weight:600; font-size:19px; margin-top:14px; color:var(--text-soft); position:relative; }
+  .hero .tagline span{ color:var(--accent); }
+  .hero p{ color:var(--text-soft); max-width:580px; margin:22px auto 0; font-size:15.5px; position:relative; }
+  .hero-links{ margin-top:34px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; position:relative; }
+  .btn{ padding:13px 26px; border-radius:8px; font-size:14px; font-weight:600; text-decoration:none; transition:all 0.2s ease; display:inline-block; }
+  .btn-primary{ background:var(--accent); color:#1a1305; box-shadow:0 4px 20px var(--accent-glow); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 6px 28px var(--accent-glow); }
   .btn-secondary{ border:1.5px solid var(--border); color:var(--text); }
+  .btn-secondary:hover{ border-color:var(--accent); color:var(--accent); }
 
-  .section-title{ font-size:24px; margin-bottom:28px; }
-  .section-title span{ color:var(--accent); }
+  .section-eyebrow{ font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .section-title{ font-size:28px; font-weight:700; margin-bottom:36px; letter-spacing:-0.01em; }
 
-  #about p{ color:var(--text-soft); font-size:15.5px; max-width:700px; }
+  #about p{ color:var(--text-soft); font-size:16px; max-width:720px; }
 
-  .skills-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
-  .skill-cat h4{ font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-soft); margin-bottom:10px; }
+  /* Skills */
+  .skills-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; }
+  .skill-cat{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:22px; transition:border-color 0.2s ease; }
+  .skill-cat:hover{ border-color:#39424f; }
+  .skill-cat h4{ font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dim); margin-bottom:14px; font-weight:600; }
   .skill-tags{ display:flex; flex-wrap:wrap; gap:8px; }
-  .skill-tag{ background:var(--panel); border:1px solid var(--border); padding:5px 12px; border-radius:20px; font-size:13px; }
+  .skill-tag{ background:var(--bg); border:1px solid var(--border); padding:6px 13px; border-radius:20px; font-size:13px; transition:all 0.2s ease; }
+  .skill-tag:hover{ border-color:var(--accent); color:var(--accent); }
 
-  .exp-card{ background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:24px; }
-  .exp-card h3{ font-size:17px; }
-  .exp-card .meta{ color:var(--accent); font-size:13px; font-weight:600; margin-top:4px; }
-  .exp-card ul{ margin-top:14px; padding-left:20px; color:var(--text-soft); font-size:14.5px; }
-  .exp-card li{ margin-bottom:6px; }
+  /* Experience */
+  .exp-card{ background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:30px; position:relative; overflow:hidden; }
+  .exp-card::before{ content:''; position:absolute; top:0; left:0; width:3px; height:100%; background:linear-gradient(180deg,var(--accent),transparent); }
+  .exp-card h3{ font-size:18px; font-weight:700; }
+  .exp-card .meta{ color:var(--accent); font-size:13px; font-weight:600; margin-top:5px; }
+  .exp-card ul{ margin-top:18px; padding-left:20px; color:var(--text-soft); font-size:14.5px; }
+  .exp-card li{ margin-bottom:9px; }
 
-  .project-card{ background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:26px; margin-bottom:20px; }
-  .project-card h3{ font-size:19px; }
-  .project-card p{ color:var(--text-soft); font-size:14.5px; margin-top:10px; }
-  .tag-row{ display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
-  .tag{ font-size:12px; background:var(--bg); border:1px solid var(--border); padding:4px 10px; border-radius:14px; color:var(--text-soft); }
-  .project-links{ margin-top:18px; display:flex; gap:12px; }
-  .project-links a{ font-size:13.5px; font-weight:600; text-decoration:none; color:var(--accent); }
-  .project-links a:hover{ text-decoration:underline; }
+  /* Projects */
+  .project-card{ background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:30px; margin-bottom:22px; transition:border-color 0.25s ease, transform 0.25s ease; }
+  .project-card:hover{ border-color:#3a4552; transform:translateY(-3px); }
+  .project-card h3{ font-size:20px; font-weight:700; }
+  .project-card p{ color:var(--text-soft); font-size:14.5px; margin-top:12px; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .tag{ font-size:11.5px; background:var(--bg); border:1px solid var(--border); padding:5px 11px; border-radius:14px; color:var(--text-soft); font-family:'JetBrains Mono',monospace; }
+  .project-links{ margin-top:20px; display:flex; gap:16px; }
+  .project-links a{ font-size:13.5px; font-weight:600; text-decoration:none; color:var(--accent2); transition:opacity 0.2s; }
+  .project-links a:hover{ opacity:0.7; }
 
-  .edu-item{ margin-bottom:16px; }
-  .edu-item h3{ font-size:16px; }
-  .edu-item .meta{ color:var(--text-soft); font-size:13.5px; margin-top:3px; }
+  /* Certifications */
+  .cert-card{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:24px; transition:border-color 0.2s ease; }
+  .cert-card:hover{ border-color:#39424f; }
+  .cert-card h3{ font-size:16px; font-weight:700; }
+  .cert-card p{ color:var(--text-soft); font-size:13.5px; margin-top:8px; }
+  .cert-extra{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:22px 26px; margin-top:14px; }
+  .cert-extra .head{ font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dim); margin-bottom:14px; font-weight:600; }
+  .cert-extra ul{ color:var(--text-soft); font-size:14px; line-height:2.1; padding-left:18px; }
+  .cert-extra em{ color:var(--text-dim); font-style:normal; font-family:'JetBrains Mono',monospace; font-size:12.5px; }
 
-  footer{ text-align:center; padding:60px 24px 40px; border-top:1px solid var(--border); margin-top:40px; }
-  footer h2{ font-size:22px; margin-bottom:10px; }
-  footer p{ color:var(--text-soft); font-size:14.5px; margin-bottom:20px; }
-  .contact-links{ display:flex; gap:20px; justify-content:center; flex-wrap:wrap; font-size:14.5px; }
-  .contact-links a{ text-decoration:none; color:var(--text); border-bottom:1.5px solid var(--accent); padding-bottom:2px; }
+  /* Education */
+  .edu-item{ padding:18px 0; border-bottom:1px solid var(--border); }
+  .edu-item:last-child{ border-bottom:none; }
+  .edu-item h3{ font-size:16px; font-weight:600; }
+  .edu-item .meta{ color:var(--text-soft); font-size:13.5px; margin-top:4px; font-family:'JetBrains Mono',monospace; }
+
+  /* Contact / footer */
+  footer{ text-align:center; padding:90px 24px 50px; border-top:1px solid var(--border); margin-top:50px; position:relative; }
+  footer::before{
+    content:''; position:absolute; bottom:-100px; left:50%; transform:translateX(-50%);
+    width:600px; height:300px; border-radius:50%;
+    background:radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  footer h2{ font-size:26px; font-weight:700; margin-bottom:12px; position:relative; }
+  footer p{ color:var(--text-soft); font-size:15px; margin-bottom:26px; position:relative; }
+  .contact-links{ display:flex; gap:24px; justify-content:center; flex-wrap:wrap; font-size:14.5px; position:relative; }
+  .contact-links a{ text-decoration:none; color:var(--text); border-bottom:1.5px solid var(--accent); padding-bottom:3px; transition:opacity 0.2s; }
+  .contact-links a:hover{ opacity:0.7; }
+  .footer-note{ margin-top:40px; color:var(--text-dim); font-size:12px; font-family:'JetBrains Mono',monospace; position:relative; }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="nav-inner">
-    <div class="nav-logo">Meetha Prabhu</div>
+    <div class="nav-logo"><span class="dot"></span>Meetha Prabhu</div>
     <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
@@ -95,8 +146,9 @@
 </nav>
 
 <div class="hero">
+  <div class="hero-eyebrow">AI/ML Engineering · Chennai, India</div>
   <h1>Meetha Prabhu</h1>
-  <div class="tagline">Aspiring AI & Machine Learning Engineer</div>
+  <div class="tagline">Aspiring <span>AI & Machine Learning Engineer</span></div>
   <p>Building predictive models and real-time systems with a focus on model performance, interpretability, and practical, deployed solutions — from agriculture to healthcare analytics.</p>
   <div class="hero-links">
     <a href="#projects" class="btn btn-primary">View Projects</a>
@@ -104,13 +156,15 @@
   </div>
 </div>
 
-<section id="about">
-  <h2 class="section-title">About <span>Me</span></h2>
+<section id="about" class="reveal">
+  <div class="section-eyebrow">Introduction</div>
+  <h2 class="section-title">About Me</h2>
   <p>I'm an Artificial Intelligence and Machine Learning undergraduate with hands-on experience building predictive models and real-time systems using Python and deep learning frameworks. My work spans ensemble models, CNN-based recognition systems, and NLP classifiers — with a strong focus on model interpretability (SHAP) and shipping projects as fully working, deployed applications rather than notebooks alone.</p>
 </section>
 
-<section id="skills">
-  <h2 class="section-title">Skills & <span>Tools</span></h2>
+<section id="skills" class="reveal">
+  <div class="section-eyebrow">Toolbox</div>
+  <h2 class="section-title">Skills & Tools</h2>
   <div class="skills-grid">
     <div class="skill-cat">
       <h4>Programming</h4>
@@ -139,7 +193,8 @@
   </div>
 </section>
 
-<section id="experience">
+<section id="experience" class="reveal">
+  <div class="section-eyebrow">Work</div>
   <h2 class="section-title">Experience</h2>
   <div class="exp-card">
     <h3>Machine Learning / Data Science Intern</h3>
@@ -153,14 +208,15 @@
   </div>
 </section>
 
-<section id="projects">
-  <h2 class="section-title">Featured <span>Projects</span></h2>
+<section id="projects" class="reveal">
+  <div class="section-eyebrow">Portfolio</div>
+  <h2 class="section-title">Featured Projects</h2>
 
   <div class="project-card">
     <h3>TerraIQ — Soil Fertility & Crop Recommendation</h3>
     <p>An interpretability-driven AI framework predicting soil fertility, recommending crops, and recommending fertilizer — three chained ensemble models (Random Forest + XGBoost) achieving 85–90% accuracy, with SHAP-based explainability, a bilingual (English/Tamil) interface, live charts, and a built-in Q&A assistant.</p>
     <div class="tag-row">
-      <span class="tag">Python</span><span class="tag">Random Forest</span><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">FastAPI</span>
+      <span class="tag">PYTHON</span><span class="tag">RANDOM FOREST</span><span class="tag">XGBOOST</span><span class="tag">SHAP</span><span class="tag">FASTAPI</span>
     </div>
     <div class="project-links">
       <a href="https://terraiq-hvqx.onrender.com" target="_blank">Live Demo →</a>
@@ -172,7 +228,7 @@
     <h3>SentryFace — Real-Time Facial Recognition Attendance</h3>
     <p>A real-time face recognition system for automated attendance tracking, using CNN-based face embeddings (Facenet via DeepFace) to detect and identify faces from a live browser camera feed. Includes data augmentation for lighting/angle robustness, admin authentication, attendance analytics, and CSV export.</p>
     <div class="tag-row">
-      <span class="tag">OpenCV</span><span class="tag">TensorFlow</span><span class="tag">CNN</span><span class="tag">Flask</span><span class="tag">Docker</span>
+      <span class="tag">OPENCV</span><span class="tag">TENSORFLOW</span><span class="tag">CNN</span><span class="tag">FLASK</span><span class="tag">DOCKER</span>
     </div>
     <div class="project-links">
       <a href="https://sentryface-production.up.railway.app" target="_blank">Live Demo →</a>
@@ -184,7 +240,7 @@
     <h3>Lexicon — Twitter Sentiment Analysis Classifier</h3>
     <p>A sentiment classification model trained on 1.6 million real tweets, categorizing text as positive or negative using Logistic Regression. Features a full text preprocessing pipeline — tokenization, stopword removal, and TF-IDF vectorization — achieving 79.4% accuracy, balanced across both classes.</p>
     <div class="tag-row">
-      <span class="tag">Python</span><span class="tag">NLTK</span><span class="tag">scikit-learn</span><span class="tag">Logistic Regression</span><span class="tag">Flask</span>
+      <span class="tag">PYTHON</span><span class="tag">NLTK</span><span class="tag">SCIKIT-LEARN</span><span class="tag">LOGISTIC REGRESSION</span><span class="tag">FLASK</span>
     </div>
     <div class="project-links">
       <a href="https://lexicon-production-95d9.up.railway.app" target="_blank">Live Demo →</a>
@@ -193,51 +249,53 @@
   </div>
 </section>
 
-<section id="certifications">
+<section id="certifications" class="reveal">
+  <div class="section-eyebrow">Credentials</div>
   <h2 class="section-title">Certifications</h2>
 
-  <div class="skills-grid" style="margin-bottom: 32px;">
-    <div class="project-card" style="margin-bottom: 0;">
+  <div class="skills-grid" style="margin-bottom: 28px;">
+    <div class="cert-card">
       <h3>IBM Machine Learning Professional Certificate</h3>
-      <p>6 courses — Exploratory Data Analysis, Supervised Learning (Regression & Classification), Unsupervised Learning, Deep Learning & Reinforcement Learning, and a Capstone project.</p>
-      <div class="tag-row"><span class="tag">IBM · Coursera</span><span class="tag">July 2025</span></div>
-      <div class="project-links"><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/TBV2UGPPVE9U" target="_blank">Verify →</a></div>
+      <p>6 courses — EDA, Supervised Learning (Regression & Classification), Unsupervised Learning, Deep Learning & RL, Capstone.</p>
+      <div class="tag-row"><span class="tag">IBM</span><span class="tag">JULY 2025</span></div>
+      <div class="project-links"><a href="https://www.coursera.org/verify/professional-cert/TBV2UGPPVE9U" target="_blank">Verify →</a></div>
     </div>
 
-    <div class="project-card" style="margin-bottom: 0;">
+    <div class="cert-card">
       <h3>Natural Language Processing Specialization</h3>
-      <p>4 courses — Classification & Vector Spaces, Probabilistic Models, Sequence Models, and Attention Models.</p>
-      <div class="tag-row"><span class="tag">DeepLearning.AI · Coursera</span><span class="tag">Nov 2024</span></div>
-      <div class="project-links"><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/6WK4952FlXV9" target="_blank">Verify →</a></div>
+      <p>4 courses — Classification & Vector Spaces, Probabilistic Models, Sequence Models, Attention Models.</p>
+      <div class="tag-row"><span class="tag">DEEPLEARNING.AI</span><span class="tag">NOV 2024</span></div>
+      <div class="project-links"><a href="https://www.coursera.org/verify/specialization/6WK4952FIXV9" target="_blank">Verify →</a></div>
     </div>
 
-    <div class="project-card" style="margin-bottom: 0;">
+    <div class="cert-card">
       <h3>Public Speaking Specialization</h3>
-      <p>4 courses — Introduction to Public Speaking, Speaking to Inform, Speaking to Persuade, and Speaking to Inspire.</p>
-      <div class="tag-row"><span class="tag">University of Washington · Coursera</span><span class="tag">Feb 2025</span></div>
-      <div class="project-links"><a href="https://www.coursera.org" target="_blank">View →</a></div>
+      <p>4 courses — Introduction to Public Speaking, Speaking to Inform, Persuade, and Inspire.</p>
+      <div class="tag-row"><span class="tag">UNIV. OF WASHINGTON</span><span class="tag">FEB 2025</span></div>
     </div>
 
-    <div class="project-card" style="margin-bottom: 0;">
+    <div class="cert-card">
       <h3>Google Cloud Generative AI</h3>
-      <p>Introduction to Vertex AI Studio, and Multimodal Retrieval Augmented Generation (RAG) using the Vertex AI Gemini API.</p>
-      <div class="tag-row"><span class="tag">Google Cloud · Coursera</span><span class="tag">Oct 2025</span></div>
-      <div class="project-links"><a href="https://www.coursera.org" target="_blank">View →</a></div>
+      <p>Introduction to Vertex AI Studio, and Multimodal RAG using the Vertex AI Gemini API.</p>
+      <div class="tag-row"><span class="tag">GOOGLE CLOUD</span><span class="tag">OCT 2025</span></div>
     </div>
   </div>
 
-  <h4 style="font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-soft); margin-bottom:14px;">Additional Certifications</h4>
-  <ul style="color:var(--text-soft); font-size:14.5px; line-height:2; padding-left:20px;">
-    <li>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional — <em>Oracle University, Oct 2025</em></li>
-    <li>Generative AI for Everyone — <em>DeepLearning.AI, Aug 2025</em></li>
-    <li>Introduction to TensorFlow for AI, ML, and Deep Learning — <em>DeepLearning.AI, Sep 2024</em></li>
-    <li>Convolutional Neural Networks in TensorFlow — <em>DeepLearning.AI, Sep 2024</em></li>
-    <li>Natural Language Processing in TensorFlow — <em>DeepLearning.AI, Oct 2024</em></li>
-    <li>Graphic Design Using AI with Canva — <em>EDII-TN, Govt. of Tamil Nadu, Apr 2026</em></li>
-  </ul>
+  <div class="cert-extra">
+    <div class="head">Additional Certifications</div>
+    <ul>
+      <li>Oracle Cloud Infrastructure 2025 Generative AI Professional — <em>Oracle University, Oct 2025</em></li>
+      <li>Generative AI for Everyone — <em>DeepLearning.AI, Aug 2025</em></li>
+      <li>Introduction to TensorFlow for AI, ML, and Deep Learning — <em>DeepLearning.AI, Sep 2024</em></li>
+      <li>Convolutional Neural Networks in TensorFlow — <em>DeepLearning.AI, Sep 2024</em></li>
+      <li>Natural Language Processing in TensorFlow — <em>DeepLearning.AI, Oct 2024</em></li>
+      <li>Graphic Design Using AI with Canva — <em>EDII-TN, Govt. of Tamil Nadu, Apr 2026</em></li>
+    </ul>
+  </div>
 </section>
 
-<section id="education">
+<section id="education" class="reveal">
+  <div class="section-eyebrow">Background</div>
   <h2 class="section-title">Education</h2>
   <div class="edu-item">
     <h3>B.Tech, Artificial Intelligence and Machine Learning</h3>
@@ -261,7 +319,20 @@
     <a href="https://www.linkedin.com/in/meetha-prabhu69761b298/" target="_blank">LinkedIn</a>
     <a href="https://github.com/MeethaPrabhuAIML" target="_blank">GitHub</a>
   </div>
+  <div class="footer-note">Built with HTML, CSS & JavaScript · Deployed on GitHub Pages</div>
 </footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
