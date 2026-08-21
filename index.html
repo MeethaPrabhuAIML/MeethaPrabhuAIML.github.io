@@ -18,21 +18,19 @@
   a{ color:inherit; }
   section{ padding:80px 24px; max-width:960px; margin:0 auto; }
 
-  /* Nav */
   nav{ position:sticky; top:0; background:rgba(13,17,23,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); z-index:100; }
   .nav-inner{ max-width:960px; margin:0 auto; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; }
   .nav-logo{ font-family:'Sora',sans-serif; font-weight:700; font-size:17px; }
-  .nav-links{ display:flex; gap:28px; list-style:none; font-size:14px; }
+  .nav-links{ display:flex; gap:24px; list-style:none; font-size:14px; }
   .nav-links a{ text-decoration:none; color:var(--text-soft); }
   .nav-links a:hover{ color:var(--accent); }
   .nav-toggle{ display:none; background:none; border:none; color:var(--text); font-size:22px; cursor:pointer; }
-  @media (max-width:700px){
+  @media (max-width:760px){
     .nav-links{ display:none; position:absolute; top:100%; left:0; right:0; background:var(--panel); flex-direction:column; padding:20px 24px; gap:16px; border-bottom:1px solid var(--border); }
     .nav-links.open{ display:flex; }
     .nav-toggle{ display:block; }
   }
 
-  /* Hero */
   .hero{ text-align:center; padding:100px 24px 70px; }
   .hero h1{ font-size:clamp(2rem,5vw,3rem); font-weight:700; }
   .hero .tagline{ color:var(--accent); font-size:18px; margin-top:10px; font-weight:600; }
@@ -45,23 +43,19 @@
   .section-title{ font-size:24px; margin-bottom:28px; }
   .section-title span{ color:var(--accent); }
 
-  /* About */
   #about p{ color:var(--text-soft); font-size:15.5px; max-width:700px; }
 
-  /* Skills */
   .skills-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
   .skill-cat h4{ font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-soft); margin-bottom:10px; }
   .skill-tags{ display:flex; flex-wrap:wrap; gap:8px; }
   .skill-tag{ background:var(--panel); border:1px solid var(--border); padding:5px 12px; border-radius:20px; font-size:13px; }
 
-  /* Experience */
   .exp-card{ background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:24px; }
   .exp-card h3{ font-size:17px; }
   .exp-card .meta{ color:var(--accent); font-size:13px; font-weight:600; margin-top:4px; }
   .exp-card ul{ margin-top:14px; padding-left:20px; color:var(--text-soft); font-size:14.5px; }
   .exp-card li{ margin-bottom:6px; }
 
-  /* Projects */
   .project-card{ background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:26px; margin-bottom:20px; }
   .project-card h3{ font-size:19px; }
   .project-card p{ color:var(--text-soft); font-size:14.5px; margin-top:10px; }
@@ -71,12 +65,10 @@
   .project-links a{ font-size:13.5px; font-weight:600; text-decoration:none; color:var(--accent); }
   .project-links a:hover{ text-decoration:underline; }
 
-  /* Education */
   .edu-item{ margin-bottom:16px; }
   .edu-item h3{ font-size:16px; }
   .edu-item .meta{ color:var(--text-soft); font-size:13.5px; margin-top:3px; }
 
-  /* Contact / footer */
   footer{ text-align:center; padding:60px 24px 40px; border-top:1px solid var(--border); margin-top:40px; }
   footer h2{ font-size:22px; margin-bottom:10px; }
   footer p{ color:var(--text-soft); font-size:14.5px; margin-bottom:20px; }
@@ -95,6 +87,7 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -198,6 +191,50 @@
       <a href="https://github.com/MeethaPrabhuAIML/Lexicon" target="_blank">GitHub →</a>
     </div>
   </div>
+</section>
+
+<section id="certifications">
+  <h2 class="section-title">Certifications</h2>
+
+  <div class="skills-grid" style="margin-bottom: 32px;">
+    <div class="project-card" style="margin-bottom: 0;">
+      <h3>IBM Machine Learning Professional Certificate</h3>
+      <p>6 courses — Exploratory Data Analysis, Supervised Learning (Regression & Classification), Unsupervised Learning, Deep Learning & Reinforcement Learning, and a Capstone project.</p>
+      <div class="tag-row"><span class="tag">IBM · Coursera</span><span class="tag">July 2025</span></div>
+      <div class="project-links"><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/TBV2UGPPVE9U" target="_blank">Verify →</a></div>
+    </div>
+
+    <div class="project-card" style="margin-bottom: 0;">
+      <h3>Natural Language Processing Specialization</h3>
+      <p>4 courses — Classification & Vector Spaces, Probabilistic Models, Sequence Models, and Attention Models.</p>
+      <div class="tag-row"><span class="tag">DeepLearning.AI · Coursera</span><span class="tag">Nov 2024</span></div>
+      <div class="project-links"><a href="https://www.coursera.org/account/accomplishments/specialization/certificate/6WK4952FlXV9" target="_blank">Verify →</a></div>
+    </div>
+
+    <div class="project-card" style="margin-bottom: 0;">
+      <h3>Public Speaking Specialization</h3>
+      <p>4 courses — Introduction to Public Speaking, Speaking to Inform, Speaking to Persuade, and Speaking to Inspire.</p>
+      <div class="tag-row"><span class="tag">University of Washington · Coursera</span><span class="tag">Feb 2025</span></div>
+      <div class="project-links"><a href="https://www.coursera.org" target="_blank">View →</a></div>
+    </div>
+
+    <div class="project-card" style="margin-bottom: 0;">
+      <h3>Google Cloud Generative AI</h3>
+      <p>Introduction to Vertex AI Studio, and Multimodal Retrieval Augmented Generation (RAG) using the Vertex AI Gemini API.</p>
+      <div class="tag-row"><span class="tag">Google Cloud · Coursera</span><span class="tag">Oct 2025</span></div>
+      <div class="project-links"><a href="https://www.coursera.org" target="_blank">View →</a></div>
+    </div>
+  </div>
+
+  <h4 style="font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-soft); margin-bottom:14px;">Additional Certifications</h4>
+  <ul style="color:var(--text-soft); font-size:14.5px; line-height:2; padding-left:20px;">
+    <li>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional — <em>Oracle University, Oct 2025</em></li>
+    <li>Generative AI for Everyone — <em>DeepLearning.AI, Aug 2025</em></li>
+    <li>Introduction to TensorFlow for AI, ML, and Deep Learning — <em>DeepLearning.AI, Sep 2024</em></li>
+    <li>Convolutional Neural Networks in TensorFlow — <em>DeepLearning.AI, Sep 2024</em></li>
+    <li>Natural Language Processing in TensorFlow — <em>DeepLearning.AI, Oct 2024</em></li>
+    <li>Graphic Design Using AI with Canva — <em>EDII-TN, Govt. of Tamil Nadu, Apr 2026</em></li>
+  </ul>
 </section>
 
 <section id="education">
